@@ -131,7 +131,7 @@ score_lot <- function(tr, te, hl, meths = methods) {
 
 run_lots <- function(f) {
   # Lots run in parallel (4 cores); every fit sets its own seed, so results are identical.
-  rbindlist(parallel::mclapply(lot_order, mc.cores = 4, FUN = function(l) cbind(lot = l, f(l))))
+  rbindlist(parallel::mclapply(lot_order, mc.cores = if (.Platform$OS.type == "windows") 1L else 4L, FUN = function(l) cbind(lot = l, f(l))))
 }
 
 # ---- Step 1: choose the half-life on Spring 2026 -----------------------------------
