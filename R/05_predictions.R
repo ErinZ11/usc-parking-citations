@@ -113,7 +113,7 @@ boot_lot <- function(d, path) {
 
 predict_all <- function(d, with_ci) {
   # Lots run in parallel (4 cores); each lot sets its own seed, so results are identical.
-  rbindlist(parallel::mclapply(lot_order, mc.cores = 4, FUN = function(l) {
+  rbindlist(parallel::mclapply(lot_order, mc.cores = if (.Platform$OS.type == "windows") 1L else 4L, FUN = function(l) {
     dl  <- d[lot == l]
     fit <- fit_lot(dl)
     res <- cbind(lot = l, fit$pred)
