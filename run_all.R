@@ -10,7 +10,7 @@ has_raw <- file.exists(raw_file)
 if ("--from-raw" %in% args && !has_raw) stop("Missing private raw CSV: ", raw_file)
 steps <- c("R/02_make_model_data.R", "R/03_preliminary_charts.R",
            "R/04_compare_methods.R", "R/06_recency_weights.R",
-           "R/05_predictions.R", "R/07_predictions_dow.R")
+           "R/05_predictions.R", "R/07_predictions_dow.R", "R/08_calibration.R")
 if (has_raw) {
   steps <- c("R/01_build_panel.R", steps)
 } else {
@@ -24,4 +24,4 @@ for (s in steps) {
   status <- system2(rscript, shQuote(s))
   if (status != 0) stop("Step failed: ", s)
 }
-message("Available analysis completed. Report Figure 3 remains pending; see docs/FIGURE_3_PENDING.md.")
+message("Analysis completed, including replacement calibration outputs from R/08_calibration.R.")
