@@ -100,7 +100,7 @@ boot_lot <- function(d, path) {
 }
 
 d <- load_data("data/processed/model_data.csv")
-res <- parallel::mclapply(lot_order, mc.cores = 4, FUN = function(l) {
+res <- parallel::mclapply(lot_order, mc.cores = if (.Platform$OS.type == "windows") 1L else 4L, FUN = function(l) {
   dl  <- d[lot == l]
   fit <- fit_lot(dl)
   bt  <- boot_lot(dl, fit$path)
