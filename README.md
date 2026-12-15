@@ -4,7 +4,7 @@ ECON 460 final project, Fall 2026. Replication materials for **When Are USC Park
 
 We predict whether at least one citation is recorded in a particular lot and hour. This is a location-hour outcome, not an individual driver's ticket risk. The final sample covers 11 University Park locations and 56,798 lot-date-hour observations.
 
-**Report Figure 3 is pending:** its original calibration script and observation-level predictions are not yet available. No substitute code is presented as reproducing it. See [the pending checklist](docs/FIGURE_3_PENDING.md).
+**Calibration analysis:** [R/08_calibration.R](R/08_calibration.R) generates a replacement calibration plot and observation-level test predictions using the weighted-lasso specification from R/06. This is a newly generated analysis, not the historical ten-penalty-grid fit.
 
 ## How to run
 
@@ -30,6 +30,7 @@ Windows uses one worker; supported Unix-like systems use four. Model specificati
 | [06_recency_weights.R](R/06_recency_weights.R) | Choose half-lives on Spring 2026; evaluate weighted/unweighted models on Fall 2026. |
 | [05_predictions.R](R/05_predictions.R) | Weighted lasso hourly estimates, 500-date bootstrap intervals and event-day robustness. |
 | [07_predictions_dow.R](R/07_predictions_dow.R) | Additional predictions by location, weekday and hour. |
+| [08_calibration.R](R/08_calibration.R) | Replacement calibration analysis, test predictions, grouped rates and figure. |
 
 ## Connection to the report
 
@@ -38,12 +39,18 @@ Windows uses one worker; supported Unix-like systems use four. Model specificati
 | Table 1 | `R/06_recency_weights.R`; `outputs/model_results/tables/recency_test_summary.csv`. |
 | Figure 1 | `R/05_predictions.R`; `outputs/model_results/tables/predictions_lot_hour.csv`. |
 | Figure 2 | Royal Street estimates and interval bounds in the same predictions table. |
-| Figure 3 | **Pending original calibration script and predictions.** |
+| Figure 3 | Replacement analysis: `R/08_calibration.R`; `outputs/model_results/figures/6_calibration.png` and `outputs/model_results/tables/calibration_bins.csv`. |
 | Event-day robustness | `R/05_predictions.R`; `outputs/model_results/tables/robustness_events_kept.csv`. |
 
 Figure styling in the report may differ from upstream charts; these paths identify the underlying estimates. `3_downey_way_predicted.png` is a Downey Way hourly prediction chart, not the report's calibration Figure 3.
 
 The selected lasso uses a 182.5-day half-life. Its committed mean Fall 2026 deviance is 0.6473 and AUC is 0.7601. Random forest has a slightly higher AUC; lasso was chosen on deviance. Fall 2026 was used for method selection and is not an untouched final evaluation after selection.
+
+## Calibration outputs
+
+Run `Rscript R/08_calibration.R` from the repository root, or run the complete pipeline. The script trains on earlier semesters and evaluates Fall 2026 using a 182.5-day half-life, date-grouped ten-fold CV and the default glmnet lambda path. It saves test predictions, per-lot deviance, fit settings, calibration groups, session information, fitting warnings and `6_calibration.png`.
+
+Verified replacement results: mean lot deviance 0.6473364, mean prediction 13.8616%, observed share 13.7147%, 10,682 test rows. In the 30-40% group, 951 observations have mean prediction 35.3759% and observed share 41.0095%. There are 83 observations at or above 50%. These counts differ from the historical report figure; update that figure and its numerical discussion together when adopting this replacement.
 
 ## Data and documentation
 
