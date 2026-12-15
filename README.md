@@ -64,4 +64,4 @@ This submission-oriented fork retains the history of [Lena Wang's original repos
 
 Report team: Erin Zhang, Lena Wang, Fangyu Liu, Richard Li and Jackson Cong.
 
-Changes concern documentation, execution order, missing-raw-data handling and Windows worker counts. Model specifications are unchanged. Archived slides and the future-app plan are excluded from the submission working tree; historical analysis notes remain for provenance.
+Changes concern documentation, execution order, missing-raw-data handling and Windows worker counts. Model specifications are unchanged. Archived slides in reports/ and the future-app plan are retained for provenance but are not needed to run or submit the analysis. Use R/, data/, run_all.R and this README as the core replication materials.
